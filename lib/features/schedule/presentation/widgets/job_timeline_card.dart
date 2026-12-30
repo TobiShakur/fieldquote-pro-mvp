@@ -66,7 +66,7 @@ class JobTimelineCard extends StatelessWidget {
     final nextStatus = job.nextStatus;
     final actionLabel = switch (nextStatus) {
       JobStatus.inProgress => 'Start job',
-      JobStatus.completed => 'Mark completed',
+      JobStatus.completed => 'Complete job',
       _ => null,
     };
 
@@ -207,13 +207,13 @@ class JobTimelineCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Expanded(
                                     child: Text(
                                       job.clientName,
                                       style: AppTextStyles.bodyMedium,
-                                      maxLines: isExpanded ? 2 : 1,
+                                      maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
@@ -224,7 +224,7 @@ class JobTimelineCard extends StatelessWidget {
                               const SizedBox(height: 2),
                               Text(
                                 job.title,
-                                maxLines: isExpanded ? 2 : 1,
+                                maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTextStyles.caption.copyWith(
                                   color: AppColors.textSecondary,

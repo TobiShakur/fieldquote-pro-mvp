@@ -7,9 +7,19 @@
 ![State](https://img.shields.io/badge/State-flutter__bloc-525866?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-Clean%20Architecture-0F766E?style=flat-square)
 ![PDF](https://img.shields.io/badge/PDF-Pure--Dart%20Unicode%20TTF-15803D?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-73%20passing-15803D?style=flat-square)
+[![CI](https://github.com/TobiShakur/fieldquote-pro-mvp/actions/workflows/deploy.yml/badge.svg)](https://github.com/TobiShakur/fieldquote-pro-mvp/actions/workflows/deploy.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0F766E?style=flat-square)](https://tobishakur.github.io/fieldquote-pro-mvp/)
 
 **[Try the Interactive Live Demo](https://tobishakur.github.io/fieldquote-pro-mvp/)**
+
+## Product Walkthrough
+
+![FieldQuote walkthrough preview](docs/demo/fieldquote_preview.gif)
+
+**[Watch full 30s HD walkthrough (MP4)](docs/demo/fieldquote_showcase.mp4)**
+
+---
 
 ## TL;DR
 
@@ -96,6 +106,14 @@ flutter build web --release --no-web-resources-cdn
 ```
 
 For subpath hosting (for example, GitHub Pages), pass `--base-href "/<repo-name>/"` as configured in `.github/workflows/deploy.yml`.
+
+---
+
+## Documentation
+
+- [Software Requirements Specification](docs/SRS.md)
+- [Technical Specification](docs/TECH_SPEC.md)
+- [Design Specification](docs/DESIGN_SPEC.md)
 
 ---
 

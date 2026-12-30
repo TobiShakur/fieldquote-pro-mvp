@@ -32,9 +32,8 @@ class ClientCard extends StatelessWidget {
     final hasDistinctContact = client.contactName.trim().isNotEmpty &&
         client.contactName.trim().toLowerCase() !=
             client.name.trim().toLowerCase();
-    final contactMeta = hasDistinctContact
-        ? '${client.contactName} · ${client.phone}'
-        : (client.phone.trim().isNotEmpty ? client.phone : client.email);
+    final primaryContactValue =
+        client.phone.trim().isNotEmpty ? client.phone : client.email;
 
     return Semantics(
       button: true,
@@ -79,14 +78,37 @@ class ClientCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      '${client.segment.label} · $contactMeta',
-                      style: AppTextStyles.meta.copyWith(
-                        color: AppColors.textMuted,
+                    if (hasDistinctContact) ...[
+                      Text(
+                        '${client.segment.label} · ${client.contactName}',
+                        style: AppTextStyles.meta.copyWith(
+                          color: AppColors.textMuted,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                      if (primaryContactValue.trim().isNotEmpty) ...[
+                        const SizedBox(height: 1),
+                        Text(
+                          primaryContactValue,
+                          style: AppTextStyles.meta.copyWith(
+                            color: AppColors.textMuted,
+                            fontFeatures: AppTextStyles.tabular,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ] else
+                      Text(
+                        '${client.segment.label} · $primaryContactValue',
+                        style: AppTextStyles.meta.copyWith(
+                          color: AppColors.textMuted,
+                          fontFeatures: AppTextStyles.tabular,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     const SizedBox(height: 2),
                     Text(
                       client.propertyAddress,

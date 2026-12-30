@@ -25,7 +25,8 @@ class DesktopShowcaseWrapper extends StatefulWidget {
   static const double _bezelWidth = _phoneWidth + (_bezelPadding * 2);
   static const double _bezelHeight = _phoneHeight + (_bezelPadding * 2);
 
-  static const String _githubUrl = 'https://github.com/TobiShakur';
+  static const String _githubUrl =
+      'https://github.com/TobiShakur/fieldquote-pro-mvp';
   static const String _linkedInUrl =
       'https://www.linkedin.com/in/tobias-gutierrez-reboredo-991084279/';
   static const String _emailUrl = 'mailto:tobigutierrez26@gmail.com';
